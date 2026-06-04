@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Videos Informativos</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+
+background:
+linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1600");
+
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+color:white;
+
+min-height:100vh;
+
+padding:40px;
+}
+
+.contenedor{
+
+max-width:1300px;
+
+margin:auto;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(12px);
+
+padding:50px;
+
+border-radius:30px;
+
+box-shadow:0 10px 40px rgba(0,0,0,.4);
+
+animation:entrada 1.5s ease;
+}
+
+h1{
+
+text-align:center;
+
+font-size:60px;
+
+font-family:'Cinzel',serif;
+
+color:#facc15;
+
+margin-bottom:20px;
+
+text-shadow:
+0 0 10px rgba(250,204,21,.7),
+0 0 20px rgba(250,204,21,.4);
+}
+
+.descripcion{
+
+font-size:20px;
+
+text-align:center;
+
+line-height:1.8;
+
+margin-bottom:40px;
+
+color:#e2e8f0;
+}
+
+.videos{
+
+display:flex;
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+gap:40px;
+}
+
+.video{
+
+background:rgba(255,255,255,.08);
+
+padding:20px;
+
+border-radius:25px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+
+transition:.5s;
+}
+
+.video:hover{
+
+transform:translateY(-10px) scale(1.03);
+}
+
+.video h3{
+
+text-align:center;
+
+color:#f472b6;
+
+margin-bottom:15px;
+}
+
+.video p{
+
+font-size:16px;
+
+line-height:1.7;
+
+margin-top:15px;
+
+text-align:center;
+
+color:#e5e7eb;
+}
+
+iframe{
+
+width:520px;
+
+height:300px;
+
+border:none;
+
+border-radius:20px;
+}
+
+.botones{
+
+display:flex;
+
+justify-content:center;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+margin-top:40px;
+}
+
+.btn{
+
+text-decoration:none;
+
+padding:16px 35px;
+
+border-radius:40px;
+
+font-size:18px;
+
+font-weight:bold;
+
+color:white;
+
+background:linear-gradient(45deg,#ec4899,#8b5cf6,#3b82f6);
+
+transition:.5s;
+
+box-shadow:0 8px 25px rgba(139,92,246,.4);
+}
+
+.btn:hover{
+
+transform:translateY(-6px) scale(1.08);
+
+box-shadow:0 12px 35px rgba(236,72,153,.6);
+}
+
+@keyframes entrada{
+
+from{
+opacity:0;
+transform:translateY(50px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@media(max-width:768px){
+
+iframe{
+
+width:100%;
+
+height:250px;
+}
+
+h1{
+
+font-size:40px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>Videos Informativos</h1>
+
+<p class="descripcion">
+Los siguientes videos ayudan a comprender la importancia del respeto, la igualdad y la inclusión.
+También explican cómo combatir la discriminación y promover una convivencia basada en los derechos humanos.
+</p>
+
+<div class="videos">
+
+<div class="video">
+
+<h3>Respeto e Inclusión</h3>
+
+<iframe
+src="https://www.youtube.com/embed/4Khn_z9FPmU""
+allowfullscreen>
+</iframe>
+
+<p>
+Video educativo sobre el respeto a la diversidad y la importancia de la inclusión en la sociedad.
+</p>
+
+</div>
+
+<div class="video">
+
+<h3>Derechos Humanos e Igualdad</h3>
+
+<iframe
+width="520"
+height="300"
+src="https://www.youtube.com/embed/FG1NrQYXjLU"
+title="Igualdad y Derechos Humanos"
+allowfullscreen>
+</iframe>
+
+<p>
+Explica la relevancia de la igualdad de derechos y la lucha contra cualquier forma de discriminación.
+</p>
+
+</div>
+
+</div>
+
+<div class="botones">
+
+<a href="cuestionario.html" class="btn">
+Ir al Cuestionario
+</a>
+
+<a href="index.html" class="btn">
+Volver al Inicio
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cuestionario</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+
+background:
+linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600");
+
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+color:white;
+
+padding:40px;
+}
+
+.contenedor{
+
+max-width:1200px;
+
+margin:auto;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(12px);
+
+padding:50px;
+
+border-radius:30px;
+
+box-shadow:0 10px 40px rgba(0,0,0,.4);
+
+animation:entrada 1.5s ease;
+}
+
+h1{
+
+text-align:center;
+
+font-size:55px;
+
+font-family:'Cinzel',serif;
+
+color:#facc15;
+
+margin-bottom:40px;
+
+text-shadow:
+0 0 10px rgba(250,204,21,.7),
+0 0 20px rgba(250,204,21,.4);
+}
+
+.pregunta{
+
+background:rgba(255,255,255,.08);
+
+padding:25px;
+
+border-radius:20px;
+
+margin-bottom:25px;
+
+border-left:6px solid #ec4899;
+
+transition:.4s;
+
+opacity:0;
+
+animation:aparecer .8s ease forwards;
+}
+
+.pregunta:hover{
+
+transform:translateX(10px);
+
+background:rgba(255,255,255,.12);
+}
+
+.pregunta h3{
+
+color:#f472b6;
+
+margin-bottom:15px;
+}
+
+label{
+
+display:block;
+
+padding:8px;
+
+font-size:18px;
+
+cursor:pointer;
+
+transition:.3s;
+}
+
+label:hover{
+
+color:#60a5fa;
+
+transform:translateX(5px);
+}
+
+input[type="radio"]{
+
+margin-right:10px;
+
+accent-color:#ec4899;
+}
+
+button{
+
+display:block;
+
+margin:40px auto;
+
+padding:18px 40px;
+
+border:none;
+
+border-radius:50px;
+
+font-size:20px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+color:white;
+
+background:linear-gradient(45deg,#ec4899,#8b5cf6,#3b82f6);
+
+transition:.5s;
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+box-shadow:0 10px 30px rgba(236,72,153,.5);
+}
+
+#resultado{
+
+margin-top:30px;
+
+text-align:center;
+
+font-size:35px;
+
+color:#facc15;
+
+font-family:'Cinzel',serif;
+}
+
+.btn{
+
+display:inline-block;
+
+margin-top:30px;
+
+text-decoration:none;
+
+padding:15px 35px;
+
+border-radius:40px;
+
+background:linear-gradient(45deg,#ec4899,#8b5cf6);
+
+color:white;
+
+font-weight:bold;
+
+transition:.4s;
+}
+
+.btn:hover{
+
+transform:scale(1.08);
+}
+
+.botones{
+
+text-align:center;
+}
+
+@keyframes entrada{
+
+from{
+opacity:0;
+transform:translateY(50px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@keyframes aparecer{
+
+from{
+opacity:0;
+transform:translateX(-50px);
+}
+
+to{
+opacity:1;
+transform:translateX(0);
+}
+}
+
+@media(max-width:768px){
+
+h1{
+font-size:38px;
+}
+
+.contenedor{
+padding:25px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>Cuestionario</h1>
+
+<form id="quiz">
+
+<div id="preguntas"></div>
+
+<button type="button" onclick="calificar()">
+Calificar Cuestionario
+</button>
+
+</form>
+
+<h2 id="resultado"></h2>
+
+<div class="botones">
+
+<a href="index.html" class="btn">
+Volver al Inicio
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+const preguntas=[
+
+{pregunta:"1. ¿Qué día se celebra esta fecha?",opciones:["17 mayo","25 junio","1 enero"],correcta:"17 mayo"},
+{pregunta:"2. ¿Qué significa homofobia?",opciones:["Discriminación","Respeto","Empatía"],correcta:"Discriminación"},
+{pregunta:"3. ¿Qué promueve esta fecha?",opciones:["Igualdad","Exclusión","Violencia"],correcta:"Igualdad"},
+{pregunta:"4. ¿La diversidad debe respetarse?",opciones:["Sí","No","A veces"],correcta:"Sí"},
+{pregunta:"5. ¿La discriminación afecta la salud emocional?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+{pregunta:"6. ¿Todos tienen derechos humanos?",opciones:["Sí","No","Depende"],correcta:"Sí"},
+{pregunta:"7. ¿La inclusión es positiva?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+{pregunta:"8. ¿La OMS eliminó la homosexualidad como enfermedad en 1990?",opciones:["Sí","No","1995"],correcta:"Sí"},
+{pregunta:"9. ¿El respeto mejora la convivencia?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+{pregunta:"10. ¿La violencia es una solución?",opciones:["Sí","No","A veces"],correcta:"No"},
+{pregunta:"11. ¿La empatía ayuda a comprender a otros?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+{pregunta:"12. ¿El acoso escolar puede afectar a estudiantes LGBT+?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+{pregunta:"13. ¿Las personas merecen respeto sin importar su orientación sexual?",opciones:["Sí","No","Depende"],correcta:"Sí"},
+{pregunta:"14. ¿La inclusión fortalece la sociedad?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+{pregunta:"15. ¿La discriminación puede causar daño emocional?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+{pregunta:"16. ¿Los derechos humanos son universales?",opciones:["Sí","No","Solo algunos"],correcta:"Sí"},
+{pregunta:"17. ¿La educación ayuda a reducir prejuicios?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+{pregunta:"18. ¿La diversidad es parte de la sociedad?",opciones:["Sí","No","Nunca"],correcta:"Sí"},
+{pregunta:"19. ¿Es importante promover el respeto?",opciones:["Sí","No","No importa"],correcta:"Sí"},
+{pregunta:"20. ¿La igualdad beneficia a toda la sociedad?",opciones:["Sí","No","Perjudica"],correcta:"Sí"}
+
+];
+
+const contenedor=document.getElementById("preguntas");
+
+preguntas.forEach((p,i)=>{
+
+let html=`
+<div class="pregunta" style="animation-delay:${i*0.1}s">
+<h3>${p.pregunta}</h3>
+`;
+
+p.opciones.forEach(op=>{
+
+html+=`
+<label>
+<input type="radio" name="p${i}" value="${op}">
+${op}
+</label>
+`;
+
+});
+
+html+="</div>";
+
+contenedor.innerHTML+=html;
+
+});
+
+function calificar(){
+
+let puntos=0;
+
+preguntas.forEach((p,i)=>{
+
+const r=document.querySelector(`input[name="p${i}"]:checked`);
+
+if(r && r.value===p.correcta){
+puntos++;
+}
+
+});
+
+document.getElementById("resultado").innerHTML=
+`🏆 Tu puntuación fue: ${puntos} / 20`;
+
+}
+
+</script>
+
+</body>
+</html>

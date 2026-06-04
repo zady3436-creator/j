@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Día Internacional contra la Homofobia, Transfobia y Bifobia</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+
+background:
+linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600");
+
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+color:white;
+}
+
+header{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+text-align:center;
+}
+
+h1{
+
+font-size:65px;
+
+font-family:'Cinzel',serif;
+
+color:#facc15;
+
+animation:entrada 2s ease;
+}
+
+p{
+
+max-width:800px;
+
+font-size:22px;
+
+margin:20px;
+}
+
+.btn{
+
+display:inline-block;
+
+padding:18px 40px;
+
+background:linear-gradient(45deg,#ec4899,#8b5cf6,#3b82f6);
+
+color:white;
+
+text-decoration:none;
+
+border-radius:50px;
+
+font-size:22px;
+
+font-weight:bold;
+
+transition:.5s;
+
+animation:latido 2s infinite;
+}
+
+.btn:hover{
+
+transform:scale(1.1);
+}
+
+@keyframes entrada{
+
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@keyframes latido{
+
+50%{
+transform:scale(1.08);
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>DÍA INTERNACIONAL CONTRA LA HOMOFOBIA, TRANSFOBIA Y BIFOBIA</h1>
+
+<p>
+Cada 17 de mayo se promueve el respeto, la igualdad y los derechos humanos
+de todas las personas sin importar su orientación sexual o identidad de género.
+</p>
+
+<a href="que_es.html" class="btn">
+Entrar al Sitio
+</a>
+
+</header>
+
+</body>
+</html>
